@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专属你的甜言蜜语气泡</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            height: 100vh; 
+            background: linear-gradient(135deg, #fdf2f8 0%, #fef7fb 100%);
+            overflow: hidden;
+            font-family: "Arial Rounded MT Bold", "Microsoft YaHei", sans-serif;
+        }
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+            padding: 12px 20px;
+            box-shadow: 0 4px 15px rgba(237, 137, 54, 0.15);
+            animation: float 8s infinite ease-in-out;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            z-index: 1;
+        }
+        .bubble:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(237, 137, 54, 0.25);
+        }
+        .bubble-text {
+            color: #2d3748;
+            font-size: 15px;
+            line-height: 1.4;
+            text-align: center;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(20px, -20px) scale(1.05); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+        .title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #e53e3e;
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="title">我的宝贝最可爱啦～</div>
+
+    <script>
+        // 哄女友语录库
+        const loveQuotes = [
+            "你皱眉的样子都好可爱呀",
+            "今天的不开心都交给我吧",
+            "想吃什么？我马上给你买",
+            "不管怎样，我都站你这边",
+            "你是我最想珍惜的人",
+            "累了就靠我，我一直都在",
+            "你的笑容能治愈一切",
+            "以后的每一天都要宠着你",
+            "犯错也没关系，我原谅你啦",
+            "你比奶茶还甜，比星星还亮",
+            "带你去吃所有你爱吃的",
+            "我会把所有温柔都给你",
+            "有你在，每天都是好日子",
+            "不生气啦好不好？爱你哟",
+            "你是我的专属小宝贝",
+            "熬夜不好，我陪你早点睡",
+            "你的小脾气我都喜欢",
+            "给你买了喜欢的小礼物",
+            "一起去看你想看的电影呀",
+            "我会一直爱着你，不离不弃"
+        ];
+
+        // 创建气泡
+        function createBubble() {
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            
+            // 随机选语录
+            const randomQuote = loveQuotes[Math.floor(Math.random() * loveQuotes.length)];
+            bubble.innerHTML = `<div class="bubble-text">${randomQuote}</div>`;
+            
+            // 随机位置（避免超出屏幕）
+            const x = Math.random() * (window.innerWidth - 200) + 100;
+            const y = Math.random() * (window.innerHeight - 150) + 75;
+            bubble.style.left = `${x}px`;
+            bubble.style.top = `${y}px`;
+            
+            // 随机大小
+            const size = Math.random() * 80 + 120;
+            bubble.style.width = `${size}px`;
+            bubble.style.height = `${size}px`;
+            
+            // 随机动画延迟和时长
+            bubble.style.animationDelay = `${Math.random() * 5}s`;
+            bubble.style.animationDuration = `${Math.random() * 10 + 8}s`;
+            
+            document.body.appendChild(bubble);
+            
+            // 点击气泡消失并生成新气泡
+            bubble.addEventListener("click", () => {
+                bubble.style.opacity = "0";
+                bubble.style.transform = "scale(0.8)";
+                setTimeout(() => {
+                    bubble.remove();
+                    createBubble();
+                }, 300);
+            });
+        }
+
+        // 初始生成15个气泡（可调整数量）
+        for (let i = 0; i < 15; i++) {
+            createBubble();
+        }
+    </script>
+</body>
+</html>
